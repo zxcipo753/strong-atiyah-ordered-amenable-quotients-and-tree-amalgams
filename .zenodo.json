@@ -1,0 +1,41 @@
+{
+  "title": "The strong Atiyah conjecture for ordered amenable quotients and tree amalgams",
+  "version": "v1.0.0",
+  "publication_date": "2026-12-28",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
+    }
+  ],
+  "notes": "Qian Peng is the corresponding author (qianpeng@student.unimelb.edu.au).",
+  "description": "For an extension with right-orderable amenable quotient, a discrete rank bound on the kernel group reduces each von Neumann rank to a difference of two finite matrix ranks over that group. The formula includes nonsplit extensions. For a tree incidence operator we compute the kernel dimension by optimizing one joint input space per geometric edge orbit. The resulting permanence criteria apply to unequal power loops with infinite nonamenable vertex kernels. The release includes the paper and exact finite computations.",
+  "keywords": [
+    "strong Atiyah conjecture",
+    "von Neumann dimension",
+    "right-orderable groups",
+    "amenable quotients",
+    "graphs of groups",
+    "tree actions"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/strong-atiyah-ordered-amenable-quotients-and-tree-amalgams",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

@@ -1,0 +1,1712 @@
+\documentclass[11pt,twoside,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.04in,textheight=8.66in,top=1.19in,
+  headheight=14pt,headsep=19pt,footskip=27pt,hcentering]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,fancyhdr,tikz}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered,pdfdisplaydoctitle]{hyperref}
+\hypersetup{
+  pdftitle={The strong Atiyah conjecture for ordered amenable quotients and tree amalgams},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Group von Neumann ranks, ordered extensions and trees of groups},
+  pdfkeywords={strong Atiyah conjecture, amenability, right orders, graphs of groups}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape Strong Atiyah ranks and tree amalgams}
+\renewcommand{\headrulewidth}{0pt}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.3em,
+  topsep=4pt,itemsep=3pt,parsep=0pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\ind}[2]{\operatorname{Ind}_{#1}^{#2}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\raggedbottom
+\title{\vspace{-2.2em}\LARGE The strong Atiyah conjecture for\\[2pt]
+  ordered amenable quotients and tree amalgams}
+\author{Peiwei Wu \and Qian Peng\thanks{Qian Peng is the corresponding author (\href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}).}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(N\) be a normal subgroup of a countable group \(G\), and suppose
+that all complex group matrices over \(N\) have von Neumann ranks in
+\(d^{-1}\Z\). If \(G/N\) is right-orderable and amenable, we express
+each rank over \(G\) as the difference of two finite matrix ranks over
+\(N\). A strict boundary inequality determines the two matrices, even
+when the extension does not split. For a tree action we express the
+kernel dimension of an incidence operator as an attained maximum over
+stabilizer subspaces. All copies on a geometric edge share one optimizing
+subspace. A simultaneous choice of subspaces defined by finite systems
+then gives a permanence criterion for tree actions. We apply it to
+normal subgroups and to local filtrations with torsion-free abelian
+layers. The resulting strong Atiyah equalities include unequal power
+loops with infinite nonamenable vertex kernels and nontrivial torsion
+killed by every finite quotient.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let \(G\) be a countable discrete group. For a matrix \(D\) over \(\C G\)
+write \(\rk_G D\) for the von Neumann dimension of the closure of its
+image under left convolution. Put
+\[
+ d_G=\lcm\{\,|H|:H\leq G,\ |H|<\infty\,\},\qquad
+ \Lambda(G)=\big\langle \rk_G D:D\text{ over }\C G\big\rangle_{\Z}.
+\]
+When \(d_G<\infty\), the strong Atiyah conjecture over \(\C\) asserts
+\(\Lambda(G)=d_G^{-1}\Z\). Equivalently, the dimension of every such
+matrix kernel belongs to \(d_G^{-1}\Z\). For a positive integer \(d\)
+we write \(\A_d(G)\) for the upper bound \(\Lambda(G)\subseteq d^{-1}\Z\).
+Keeping \(d\) fixed lets us work inside subgroups with smaller torsion
+orders.
+
+Two questions guide the paper. How many columns in the quotient suffice
+to recover an exact rank in an extension? For a group acting on a tree,
+which data at the stabilizers determine a kernel dimension? In each case
+we start with an arbitrary rectangular matrix. The two answers use
+different features of the quotient geometry.
+
+\subsection*{Ordered quotients}
+Suppose that \(\A_d(N)\) holds and \(Q=G/N\) admits a right-invariant
+total order and is amenable. Theorem~\ref{thm:window} proves
+\(\A_d(G)\) and gives a finite formula. For a \(u\)-by-\(v\) matrix
+choose \(K\) containing the projected support and the identity. A
+nonempty finite set \(F\subset Q\) suffices as soon as
+\[
+ d\min(u,v)(|KF|-|F|)<|F|.
+\]
+Take the columns on the elements of \(FF^{-1}\) strictly below the
+identity, then add the columns at the identity. The gain in rank over
+\(N\), keeping all output rows in both computations, is the global
+rank. The section factors in these matrices record the extension.
+Since a right-ordered group has no nontrivial torsion, \(d_G=d_N\).
+In particular the strong conjecture passes from \(N\) to \(G\) when
+\(d_N\) is finite.
+
+\subsection*{Trees and local data}
+Theorem~\ref{thm:cut} gives an exact maximum for a tree incidence
+operator with arbitrary closed invariant input restrictions. The objective
+charges each geometric edge once and subtracts the dimensions of the
+joint vertex images. A cut of an actual kernel vector provides a maximizer.
+To deduce discreteness we replace all the maximizing subspaces, at the
+same parameter, by spaces defined by finite systems. The relevant
+hypothesis on an inclusion is commutation of this replacement with
+induction. Theorem~\ref{thm:tree} proves both \(\A_d(G)\) and the same
+commutation property for the vertex inclusions into \(G\). This second
+conclusion permits repeated use of the theorem.
+
+Theorems~\ref{thm:normal} and~\ref{thm:flags} allow the inclusion tests
+to be made on smaller groups. In the first, we intersect stabilizers with
+a normal subgroup. In the second, we use a finite filtration at each
+vertex. The two filtrations on an edge need agree only after consecutive
+repetitions are removed. Passing to a covering tree lets distinct lifts
+of a vertex undergo their subgroup changes at different times.
+Section~\ref{sec:loops} applies this to loops identifying \(x^2\) with
+\(x^3\), and to a loop identifying a central commutator with a generator
+visible in the first abelian quotient.
+
+\subsection*{Background and scope}
+For Atiyah's question on the possible values of \(L^2\)-Betti numbers
+and its group-ring formulation, see \cite{Atiyah,Luck}.
+Linnell's work \cite{Linnell} relates the conjecture to division rings
+and closure results for classes of groups. For graphs of groups with
+finite edge groups, S\'anchez-Peralta \cite{Sanchez} proves permanence
+over subfields of \(\C\) closed under conjugation. We recover the complex
+case by an argument which also treats certain infinite edge groups.
+Our proof of the edge test uses complex coefficients, even for finite
+groups. The sharp conclusions for rational matrices follow separately
+from the complex upper bound and rational averaging projections.
+We leave open the inclusion test for arbitrary infinite edge groups
+and make no general assertion about sharpness under finite extensions.
+
+\section{Full columns in an ordered quotient}\label{sec:ordered}
+
+\subsection{Dimension and compression}
+For a closed right-invariant subspace \(L\leq\ell^2(G)^m\) let \(P_L\)
+be its orthogonal projection. Our normalization is
+\[
+ \dim_G L=\tr_G P_L
+ =\sum_{j=1}^{m}\langle P_L\delta_{1,j},\delta_{1,j}\rangle .
+\]
+We use the same diagonal formula for the trace of an equivariant
+endomorphism. Invariance under the right translations implies that
+the projection commutes with them. Thus if its trace vanishes, it kills
+all translates of the displayed vectors and is zero. For an equivariant
+partial isometry \(W\) one has
+\(\tr_G(W^*W)=\tr_G(WW^*)\). Indeed the sum of squares of the coefficients
+from the identity columns equals that into the identity rows, by moving
+the group index \(g\) to \(g^{-1}\). Polar decomposition, with extension
+by zero on orthogonal complements, now gives
+\begin{equation}\label{eq:dimension}
+ \dim_G L=\dim_G\ker(D|_L)+\dim_G\cl{DL}
+\end{equation}
+for every bounded equivariant map on \(L\). Projecting \(M\) orthogonally
+off \(L\) gives
+\begin{equation}\label{eq:modular}
+ \dim_G(L\cap M)+\dim_G(L\vee M)=\dim_G L+\dim_G M,
+ \qquad L\vee M=\cl{L+M}.
+\end{equation}
+These arguments use closed images throughout and allow nonclosed ranges.
+
+For \(H\leq G\), the induced space \(L^G=\ind HG L\) is the Hilbert
+sum of copies of the \(H\)-space \(L\) on the right translates \(Hg\).
+Induction preserves dimension and matrix rank by the identity test.
+In particular \(\A_d\) passes to subgroups, and to directed unions
+with a common \(d\) by finite support. In the other direction, restriction
+at index \(l<\infty\) uses \emph{left} cosets \(gH\) as coordinates of
+a right \(H\)-space. It multiplies dimension by \(l\) since all \(l\)
+diagonal tests agree. Expanding a group matrix in these coordinates
+again gives a group matrix over \(H\).
+
+For finite \(H\) the averaging element
+\(e_H=|H|^{-1}\sum_{h\in H}h\) is a projection of rank \(1/|H|\).
+When \(d_G\) is finite, finitely many orders \(a_i\) realize this least
+common multiple. The integers \(d_G/a_i\) have greatest common divisor
+one. Hence these projections generate \(d_G^{-1}\Z\) additively in
+rank, proving the lower inclusion over both \(\Q\) and \(\C\).
+
+\begin{lemma}[Full-output compression]\label{lem:compression}
+Let \(H\leq G\) and \(T:\ell^2(G)^v\to\ell^2(G)^u\) be bounded and
+right equivariant, of rank \(R\). Suppose the input on a finite set
+\(A\) of left \(H\)-cosets has output supported on another finite
+set \(B\) of such cosets. If the restriction to those inputs has
+\(H\)-rank \(r\), then
+\begin{equation}\label{eq:compression}
+                       |A|R\leq r\leq |B|R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(W_A,W_B\) for coordinate projections and \(P,Z\) for the
+global closed-image and kernel projections. The local image projection,
+extended by zero, is below both \(P\) and \(W_B\), hence below
+\(W_BPW_B\) in the positive operator order. The compression has
+\(H\)-trace \(|B|R\), whether or not it is a projection. The local
+kernel is exactly \(\ker T\cap\im W_A\), because all of the output
+has been retained. Its projection is below \(W_AZW_A\), giving
+\(v|A|-r\leq |A|(v-R)\).
+\end{proof}
+
+\subsection{A single finite difference}
+Let \(N\triangleleft G\), write \(Q=G/N\), and use a bar for the
+quotient map. We use the left F{\o}lner condition for amenability.
+For every finite \(K\ni 1\) and \(\eps>0\) there is a nonempty finite
+\(F\subset Q\) with \(|KF|<(1+\eps)|F|\). The order will be invariant
+under multiplication on the \emph{right}.
+
+Write \(D=\sum_g D_g g\) with \(D_g\in M_{u,v}(\C)\) and choose a
+finite \(K\subset Q\) containing \(1\) and the projected support.
+For a set-theoretic section \(s:Q\to G\) and finite \(A\subset Q\)
+let \(D_A\) be the following \(u|KA|\)-by-\(v|A|\) matrix over \(\C N\).
+Its block in row \(b\in KA\) and column \(a\in A\) is
+\begin{equation}\label{eq:section}
+              (D_A)_{b,a}=\sum_{\bar g a=b} D_g\,s(b)^{-1}g s(a).
+\end{equation}
+Indeed \(g s(a)n=s(b)(s(b)^{-1}g s(a))n\). Replacing \(s(a)\) by
+\(s(a)n_a\) multiplies each block on the left by \(n_b^{-1}\) and
+on the right by \(n_a\). This does not change
+\(r(A)=\rk_N D_A\). We put \(r(\varnothing)=0\).
+
+\begin{theorem}[Ordered amenable quotients]\label{thm:window}
+Suppose \(\A_d(N)\) holds and \(Q\) is right-orderable and amenable.
+Fix a right order, put \(Q_-=\{q\in Q:q<1\}\) and let
+\(\ell=\min(u,v)>0\). Then \(\A_d(G)\) holds. For any nonempty
+finite \(F\subset Q\) satisfying
+\begin{equation}\label{eq:strict}
+             d\ell (|KF|-|F|)<|F|,\qquad E=FF^{-1}\cap Q_- ,
+\end{equation}
+one has
+\begin{equation}\label{eq:marginal}
+                  \rk_G D=r(E\cup\{1\})-r(E).
+\end{equation}
+The same identity holds with any finite \(E'\) such that
+\(E\subseteq E'\subseteq Q_-\). No splitting of \(G\to Q\) is required.
+\end{theorem}
+
+\begin{proof}
+Write \(R=\rk_G D\). Lemma~\ref{lem:compression} gives
+\begin{equation}\label{eq:bounds}
+                     |A|R\leq r(A)\leq |KA|R .
+\end{equation}
+Right translation by a lift of \(q\) sends the input and output fibres
+to their right translates by \(q\). It intertwines \(D\) and twists
+the \(N\)-action by a trace-preserving conjugation. Thus
+\(r(Aq)=r(A)\). The function \(r\) is monotone and submodular. In the
+common output window \(K(A\cup B)\) the closed image for a union is
+the closed join of the two images. Their intersection contains the
+image for \(A\cap B\). Apply \eqref{eq:modular}.
+
+For finite \(B\subseteq Q_-\), set
+\(\delta(B)=r(B\cup\{1\})-r(B)\). Submodularity makes this marginal
+nonincreasing under inclusion. Its values belong to
+\([0,v]\cap d^{-1}\Z\) by the hypothesis on \(N\). In particular it
+has a minimum \(a=\delta(B_0)\) at some finite set \(B_0\).
+For a finite window \(W\), telescope in increasing order to obtain
+\[
+ r(W)=\sum_{f\in W}\delta(W_{<f}f^{-1}),\qquad
+ W_{<f}=\{h\in W:h<f\}.
+\]
+Right invariance puts every translated predecessor set in \(Q_-\).
+Whenever \(B_0 f\subseteq W\), that set contains \(B_0\), so the
+summand is \(a\). Consequently
+\[
+ 0\leq r(W)-a|W|\leq v\sum_{b\in B_0}|bW\setminus W|.
+\]
+Use left F{\o}lner windows for \(K\cup B_0\) here and in
+\eqref{eq:bounds}. The two limits identify \(R=a\). This proves
+discreteness of the global rank before we use the particular set \(F\).
+
+Now \(F_{<f}f^{-1}\subseteq E\) for all \(f\in F\). Monotonicity of
+the marginal, telescoping and \eqref{eq:bounds} give
+\[
+ 0\leq\delta(E)-R
+ \leq \frac{r(F)}{|F|}-R
+ \leq R\,\frac{|KF|-|F|}{|F|}
+ <\frac1d ,
+\]
+since \(R\leq\ell\). Both \(\delta(E)\) and \(R\) lie in
+\(d^{-1}\Z\), so they agree. A larger finite set in the past has
+marginal between this value and the same minimum.
+\end{proof}
+
+This is a reduction to two finite matrices over the kernel group.
+It presupposes neither an algorithm for ranks over \(N\) nor effective
+access to an order or F{\o}lner sets. If one matrix size is zero,
+the rank is zero. A nontrivial element of finite order in \(Q\)
+would give a strict cyclic chain by repeated right multiplication.
+Thus every finite subgroup of \(G\) lies in \(N\), as used in the
+introduction.
+
+
+\subsection{Examples of quotients and the cyclic bound}
+
+\begin{lemma}\label{lem:order}
+Right-orderability and amenability are each preserved by subgroups
+and extensions. Every torsion-free abelian group has both properties.
+\end{lemma}
+\begin{proof}
+Restrict an order to a subgroup. In an extension, compare first in
+the quotient and, when the images agree, declare \(x>y\) if \(xy^{-1}\)
+is positive in the kernel. The product of two positive elements is
+positive by right invariance. This proves transitivity within a fibre,
+and right multiplication leaves \(xy^{-1}\) unchanged.
+
+For a finite test set in a subgroup \(H\), partition an ambient
+F{\o}lner set over the translates \(Hg\). The expansion factor of some
+nonempty part is at most the weighted mean. Translate this part into
+\(H\). In an extension with kernel \(N\), take a quotient window \(F\)
+for \(\bar K\) and a common kernel window \(L\) for the finite set of
+multipliers \(s(\bar g f)^{-1}gs(f)\), \(f\in F\), \(g\in K\).
+The set \(\bigcup_{f\in F}s(f)L\) expands by at most the product of
+the two expansion factors. Both factors can be made arbitrarily close
+to one. Finally, a torsion-free abelian group embeds in its rationalization,
+which admits a lexicographic order after choosing an ordered basis.
+Any finite test set lies in a finitely generated free abelian subgroup,
+where boxes suffice.
+\end{proof}
+
+\begin{corollary}[Cyclic quotient]\label{cor:cyclic}
+Suppose \(Q=\Z\) and \(D\ne0\). Translate its support on the left
+to make the least height zero and let \(w\) be the greatest height
+after this translation. Put \(r_j=r(\{0,\ldots,j-1\})\), \(r_0=0\)
+and \(R=\rk_G D\). Then \(\Delta_j=r_j-r_{j-1}\) decreases weakly to
+\(R\), and
+\begin{equation}\label{eq:interval}
+ \#\{j\geq1:\Delta_j>R\}\leq dwR,\qquad
+ R=r_{J+1}-r_J,\qquad J=dw\min(u,v).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Submodularity on adjacent translates gives
+\(2r_j\geq r_{j-1}+r_{j+1}\). By \eqref{eq:bounds},
+\(jR\leq r_j\leq(j+w)R\). The decreasing increments have Ces\`aro
+limit \(R\), and their total excess above \(R\) is at most \(wR\).
+Each positive excess costs at least \(1/d\) by Theorem~\ref{thm:window}.
+The exceptional indices form an initial segment. This also gives the
+formula when \(w=0\).
+\end{proof}
+
+\begin{example}[Boundary and output rows]\label{ex:boundary}
+For \([1\ \ t^w]\) over the infinite cyclic group and \(w\geq1\),
+\(r_j=j+\min(j,w)\) by counting reached levels. With \(d=1\),
+\(K=\{0,w\}\) and \(F=\{0,\ldots,w-1\}\) one has
+\(|KF|-|F|=|F|\). The predicted marginal at equality would be
+\(\Delta_w=2\), although \(R=1\). On \(C_d\times\Z\) replace both
+entries by their products with \(e_{C_d}\). The interval rank becomes
+\((j+\min(j,w))/d\). Clipping the outputs to the input interval gives
+\(j/d\) and loses the entire initial excess.
+\end{example}
+
+\begin{example}[A nonsplit central extension]\label{ex:klein}
+Let \(G=(C_2(a)\times\langle x\rangle)\rtimes\langle t\rangle\),
+with \(x,t\) of infinite order, \(tat^{-1}=a\) and \(txt^{-1}=ax^{-1}\).
+Modulo \(N=\langle a\rangle\) the multiplication law is
+\[
+ (i,j)(k,l)=(i+(-1)^j k,j+l).
+\]
+Lexicographic order on \((j,i)\) is right invariant, and left
+multiplication by \(t\) reverses the comparison of \(1\) and \(x\).
+The quotient is amenable by Lemma~\ref{lem:order}. Changing either
+lift by \(a\) leaves the defect in the conjugation relation unchanged,
+so the extension is nonsplit. The section \(x^i t^j\) contributes
+the factor \(a^{jk}\) to the displayed product.
+
+Take the matrix and window
+\[
+ D=\begin{pmatrix}1&x\\ t&x^{-1}t\end{pmatrix},\qquad
+ F=\{-8,\ldots,8\}\times\{0,\ldots,7\}.
+\]
+With \(K\) the four projected entries,
+\((|F|,|KF|,|E|)=(136,169,247)\) and \(4\cdot33<136\).
+On the positive character of \(a\) the second row is \(t\) times the
+first, giving ordinary column rank \(|A\cup xA|\). On the negative
+character the Schur entry \((1-a)x^{-1}t\) is invertible and the
+ordinary column rank is \(2|A|\). For \(A=E,E\cup\{1\}\) the two
+union sizes are \(255,256\), respectively. Thus \eqref{eq:marginal}
+gives \((752-749)/2=3/2\), also the global Schur calculation. Erasing
+the factor gives two positive-character calculations and the answer
+\((512-510)/2=1\).
+\end{example}
+
+\subsection{What the marginal argument needs}
+More generally, consider an equivariant family of subspaces indexed by
+a right-ordered amenable group. Assume the dimension on their lattice
+is monotone, modular, invariant under right translation and finite on
+finite joins, with discrete values in \(d^{-1}\Z\) on these joins.
+The same telescoping argument identifies the minimum marginal with
+the F{\o}lner limit of dimension per input. Translation invariance of
+dimension matters. On coordinate lines indexed by \(\Z\), give the
+origin weight two and every other line weight one. Summing weights
+on coordinate joins gives a monotone modular integer-valued function.
+Every marginal at zero is two, while interval dimension per site
+tends to one. For group matrices, \eqref{eq:bounds} is the additional
+step identifying the limit with a specified global rank.
+
+\begin{example}[Order without amenability]\label{ex:free}
+Let \(G=C_2\times F(x,y)\), \(e=e_{C_2}\), and
+\(D=[e(1-x)\ \ e(1-y)]\). The first entry already has dense range
+on the \(e\)-summand, since a vector in the adjoint kernel there would
+be constant along infinite \(x\)-orbits. Hence \(R=1/2\). On any finite
+set \(A\) of free-group levels the two columns per level on the trivial
+character of \(C_2\) are the oriented differences of a forest. Removing
+leaves proves their independence. Thus \(r(A)=|A|\), so every finite
+marginal is one.
+
+For completeness the free group admits a right order. Map its generators
+to \(1+X,1+Y\) in noncommuting integral formal power series and expand
+inverses geometrically. In a reduced word collected into alternating
+nonzero powers, the monomial taking one letter from each run has
+coefficient the product of the exponents. Omitting a run gives too few
+runs, and taking extra letters increases the degree. This proves
+injectivity. Compare coefficients in degree-then-word order. Right
+multiplication by a series of constant term one preserves the first
+nonzero homogeneous difference.
+\end{example}
+
+
+\section{An exact kernel formula on a tree}\label{sec:incidence}
+
+Let \(G\) act on a tree \(\mathcal T\) on the left, without inversions.
+Write \(G_z\) for the stabilizer of a vertex or an unoriented edge \(z\).
+Choose representatives of vertex and geometric edge orbits. We use only
+finitely many orbits of rows and inputs at a time. Valences and the
+quotient graph may be infinite.
+
+\subsection{Fibre and incidence conventions}
+A block of multiplicity \(m\) at \(z\) has global space
+\(\ell^2(G)^m\), the sum of its fibres on \(G_z g\). The fibre on
+this coset belongs to the actual cell \(g^{-1}z\). Its representative
+fibre is \(\ell^2(G_z)^m\). The rows at each vertex orbit form a single
+joint block. An edge input feeds the two incident vertices. We also
+allow a \emph{dangling input}, based at a vertex and feeding just that
+vertex.
+
+\smallskip
+\noindent\textbf{One joint input block per geometric edge orbit.}
+In a common lift coordinate system stack every copy on the same
+unoriented edge orbit, including repeated and reverse traversals, into
+one fibre \(\ell^2(G_e)^{m_e}\). Prescribed separate restrictions give
+a direct sum \(U_e\) in this fibre. The variable in the maximum is one
+arbitrary closed right-invariant \(L_e\leq U_e\). It may mix different
+summands. Transport the \emph{same} \(L_e\) to both ends and count its
+dimension once. Both incidences of a quotient loop enter the joint
+vertex map. Dangling inputs with separate restrictions may be kept
+individually.
+
+\smallskip
+Let \(I\) index these input blocks, \(H_i\) their stabilizers, and
+\(I_v\) the list of incidences at the representative vertex \(v\).
+Write \(i(\alpha)\) for the block at incidence \(\alpha\). Choose
+\(h_\alpha\) taking the relevant endpoint to \(v\), so
+\(h_\alpha H_i h_\alpha^{-1}\leq G_v\). An input coordinate at \(g\)
+is read at \(h_\alpha g\). For an edge from \(v\) to \(t_e w\) the
+two shifts are \(1\) and \(t_e^{-1}\). For dangling inputs use the
+identity. For \(L_i\leq\ell^2(H_i)^{m_i}\) put
+\[
+ L_\alpha=\ind{h_\alpha H_i h_\alpha^{-1}}{G_v}
+                   (\Ad_{h_\alpha}L_i),\qquad i=i(\alpha).
+\]
+Here \(\Ad_h\) relabels the group basis by conjugation. This expression
+is obtained by collecting, at \(v\), the shifted fibres from the incident
+edges.
+
+The row \(C_v=(C_{v\alpha})_{\alpha\in I_v}\) is a matrix over
+\(\C G_v\) on the resulting direct sum. Translate these local maps to
+assemble \(C\). There are finitely many types and each input meets at
+most two rows of blocks, so \(C\) is bounded and equivariant. For a
+family \(L=(L_i)\) write
+\[
+ \cL=\bigoplus_i L_i^G,\qquad
+ W_v(L)=\cl{\sum_{\alpha\in I_v}C_{v\alpha} L_\alpha},\qquad
+ \Phi(L)=\sum_i\dim_{H_i}L_i-\sum_v\dim_{G_v}W_v(L).
+\]
+All sums over \(v\) are over orbit representatives. The dimension
+charged at a vertex is that of one closed sum in the full row block.
+
+\begin{theorem}[Incidence kernel]\label{thm:cut}
+For arbitrary closed right-invariant restrictions
+\(U_i\leq\ell^2(H_i)^{m_i}\), let \(\mathcal U=\bigoplus_i U_i^G\).
+Then
+\begin{equation}\label{eq:cut}
+ \dim_G(\ker C\cap\mathcal U)=\max_{L_i\leq U_i}\Phi(L),
+\end{equation}
+where all subspaces in the maximum are closed and right invariant.
+A maximizing \(L_i\) is obtained by taking the closure of the
+restriction of \(\ker C\cap\mathcal U\) to its entire representative
+fibre. No rank discreteness assumption is needed.
+\end{theorem}
+
+\begin{proof}
+For any admissible \(L\),
+\(\cl{C\cL}\subseteq\bigoplus_v W_v(L)^G\).
+Equation~\eqref{eq:dimension} shows that \(\Phi(L)\) is a lower bound
+on the dimension of \(X=\ker C\cap\mathcal U\). For the reverse bound
+take \(L_i=\cl{\pi_i X}\) with \(\pi_i\) the representative fibre
+projection. This space is \(H_i\)-invariant, and right translation
+recovers all other fibres. We have \(X\subseteq\cL\subseteq\mathcal U\).
+
+Fix an actual edge \(e=vw\) and a vector \(\xi\in X\). Delete \(e\)
+from the tree. Retain all input coordinates on \(e\) and in the
+component containing \(w\), including its dangling inputs, and set
+all others to zero. The truncated vector belongs to \(\cL\).
+Every vertex in the retained component still sees its original inputs.
+On the other side every row away from \(v\) sees zero. The only output
+is the full contribution of \(e\) at \(v\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[densely dashed] (-1,0) -- (-2,.50) -- (-2.4,.75)
+                       (-1,0) -- (-2,-.50) -- (-2.4,-.75)
+                       (-2,.50) -- (-2.4,.25) (-2,-.50) -- (-2.4,-.25);
+ \draw[thick] (-1,0) -- (1,0) -- (2,.50) -- (2.4,.75)
+              (1,0) -- (2,-.50) -- (2.4,-.75)
+              (2,.50) -- (2.4,.25) (2,-.50) -- (2.4,-.25);
+ \foreach \x/\y in {-1/0,1/0,-2/.50,-2/-.50,2/.50,2/-.50}
+   \fill (\x,\y) circle (1.5pt);
+ \node[above] at (-1,0) {\(v\)};
+ \node[above] at (1,0) {\(w\)};
+ \node[above] at (0,0) {\(e\)};
+ \node[below] at (0,0) {keep all of \(e\)};
+ \node[left] at (-2.55,0) {set to zero};
+ \node[right] at (2.55,0) {keep inputs};
+\end{tikzpicture}
+\end{center}
+
+For a dangling input simply keep that input alone. To obtain a
+prescribed element of an edge space, approximate it by restrictions
+of vectors of \(X\). Boundedness of the local maps gives convergence
+of the isolated outputs. The chosen lifts in \(X\) need not have
+bounded norms. Finite sums of actual fibres are dense in every
+incidence domain, also at infinite valence. Taking closed spans of
+the isolated contributions therefore gives
+\(\cl{C\cL}=\bigoplus_v W_v(L)^G\). Since \(\ker(C|_{\cL})=X\),
+\eqref{eq:dimension} gives equality in \eqref{eq:cut}.
+\end{proof}
+
+\begin{example}[Two copies on one edge]\label{ex:joint}
+Take a one-edge tree with trivial group and row \([1\ \ 1]\) at each
+end. The joint line \(\C(1,-1)\) attains the nullity one. If one
+were to choose two scalar spaces independently, then selecting \(k>0\)
+coordinates would cost one at each end and give \(k-2\leq0\). The
+empty selection would attain the incorrect maximum zero. The same
+issue arises for auxiliary variables in a linearization.
+\end{example}
+
+
+\section{Subspaces defined by finite systems}\label{sec:rounding}
+
+The cut produces closed invariant subspaces with no evident arithmetic
+restriction on their dimensions. We now associate to each such space
+a family of subspaces defined by group matrices. Their dimensions have
+the required denominators, and their mean dimension is the original one.
+
+\subsection{Closed projections of solution spaces}
+
+\begin{definition}\label{def:rational}
+A subspace of \(\ell^2(H)^m\) is \emph{rational over \(H\)} if it is
+the closure of the projection onto the \(x\)-coordinates of the solutions
+of \(Ax+By=0\) for finite matrices over \(\C H\). The term rational
+refers to the form of the system. Coefficients can be arbitrary complex
+numbers.
+\end{definition}
+
+\begin{lemma}\label{lem:systems}
+Write \(L\) for the space in Definition~\ref{def:rational} and \(P_B\)
+for the projection onto \(\cl{\im B}\). Then
+\begin{equation}\label{eq:system}
+ L=\ker((1-P_B)A),\qquad
+ \dim_H L=m-\rk_H[A\ \ B]+\rk_H B.
+\end{equation}
+Rational spaces are closed under finite intersections, closed sums,
+finite direct sums, and closed images and inverse images under group
+matrices. These operations commute with induction.
+\end{lemma}
+\begin{proof}
+The vertical kernel of the coordinate projection on \(\ker[A\ \ B]\)
+is a copy of \(\ker B\). Subtracting its dimension proves the second
+identity. The left side of the first identity is contained in the right
+side. Projecting \(\cl{\im[A\ \ B]}\) off \(\cl{\im B}\) shows that
+\((1-P_B)A\) has rank \(\rk_H[A\ \ B]-\rk_H B\). Thus both spaces
+have the same dimension and are equal by faithfulness. This argument
+also works for bounded equivariant maps on closed invariant domains.
+
+Stack equations with separate auxiliary blocks. The auxiliary image
+closure is a direct sum, so the kernel description just proved gives
+the intersection of the individual closed projections. Substitution
+gives inverse images. For a closed image adjoin an output variable
+and its graph equation, then project to that variable. By continuity,
+taking the original dense set of solutions gives the same closed image.
+Block sums and the addition map give the two sum operations. Finally,
+the coset decomposition proves each assertion about induction.
+\end{proof}
+
+\subsection{A greatest optimizer at each parameter}
+Assume \(\A_d(H)\) and fix an arbitrary closed right-invariant
+\(S\leq\ell^2(H)^m\). Write \(\dim=\dim_H\) when the group is clear.
+For \(0<t<1\) put
+\[
+ f_{S,t}(L)=\dim(S\cap L)-t\dim L,\qquad
+ h_S(t)=\sup_{L\ \mathrm{rational}}f_{S,t}(L).
+\]
+We call \(t\) the price of one unit of dimension. Although the possible
+values of \(\dim L\) form a finite set, the intersections with \(S\)
+need not have discrete dimensions.
+
+\begin{proposition}[Rounding]\label{prop:round}
+There is a greatest rational maximizer \(P_t^H(S)\) under inclusion.
+It equals \(S\) when \(S\) is rational. The construction commutes
+with group isomorphisms and finite direct sums. For every group matrix
+\(D\) and closed invariant spaces \(S,T\),
+\begin{equation}\label{eq:functor}
+             DS\subseteq T \quad\Longrightarrow\quad
+             D P_t^H(S)\subseteq P_t^H(T).
+\end{equation}
+The spaces \(P_t^H(S)\) are constant on the open intervals of a finite
+partition of \((0,1)\), and
+\begin{align}
+ \int_0^1\dim_H P_t^H(S)\,dt&=\dim_H S,\label{eq:average}\\
+ \int_0^1\dim_H\cl{D P_t^H(S)}\,dt&\leq\dim_H\cl{DS}.
+ \label{eq:comparison}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:modular} and
+\((L\cap S)\vee(M\cap S)\subseteq(L\vee M)\cap S\),
+the function \(f_{S,t}\) is supermodular. For the nonnegative deficit
+\(e(L)=h_S(t)-f_{S,t}(L)\) this gives
+\[
+                   e(L\vee M)+e(L\cap M)\leq e(L)+e(M).
+\]
+The largest dimension among rational \(L\) with \(e(L)<1/j\)
+decreases weakly with \(j\) and stabilizes by \eqref{eq:system}.
+Fix \(j\) after stabilization and choose \(L\) of this largest
+dimension with \(e(L)<1/j\). If \(e(M)<1/j-e(L)\), the join
+\(L\vee M\) has deficit below \(1/j\). Its dimension forces \(M\leq L\).
+Arbitrarily small deficits are realized by such \(M\) of the stabilized
+dimension, hence by \(L\) itself. Thus \(e(L)=0\), and \(L\) contains
+every maximizer. If \(S\) is rational, the bounds
+\(\dim(S\cap L)\leq\min(\dim S,\dim L)\) give the assertion for \(S\).
+
+Suppose \(DS\subseteq T\). Abbreviate the greatest optimizers by
+\(L=P_t^H(S)\), \(M=P_t^H(T)\). Set
+\[
+ L'=L\cap D^{-1}M,\qquad M'=M\vee\cl{DL}.
+\]
+These are rational by Lemma~\ref{lem:systems}. The loss
+\(\dim L-\dim L'\) and the gain \(\dim M'-\dim M\) both equal the
+rank of \((1-P_M)D|_L\), where \(P_M\) is orthogonal projection.
+On \(S\cap L\) the corresponding loss is at most the gain from
+\(T\cap M\) to \(T\cap M'\), since \(D(S\cap L)\subseteq T\cap M'\).
+The terms with coefficient \(t\) therefore give
+\[
+ 0\leq f_{S,t}(L)-f_{S,t}(L')
+ \leq f_{T,t}(M')-f_{T,t}(M)\leq0.
+\]
+Greatestness implies \(M'=M\), proving \eqref{eq:functor}. Apply
+this implication to coordinate inclusions and projections for direct
+sums, and to the identity for monotonicity in \(S\). Isomorphisms
+preserve all the data.
+
+Extend \(h_S\) to \([0,1]\) by the same supremum. It is the upper
+envelope of finitely many lines, one supremal intercept for each
+possible \(\dim L\). On an open linearity interval every maximizing
+line at an interior point coincides with the envelope throughout that
+interval, so the set of maximizers is constant. At a break the previous
+optimizer still attains the value. It has the largest active dimension,
+and the greatest optimizer must have that same dimension. In particular,
+\[
+ -h'_{S,-}(u)=\dim P_u^H(S),\qquad
+ h_S(u)=\int_u^1\dim P_t^H(S)\,dt\qquad(0<u<1).
+\]
+Here \(h_S(1)=0\) by the zero space and \(h_S(0)=\dim S\) by the
+whole space. This proves \eqref{eq:average}. Apply \eqref{eq:functor}
+to \(T=\cl{DS}\) and integrate to get \eqref{eq:comparison}.
+All integrals are finite step integrals.
+\end{proof}
+
+\subsection{A rank test for induction}
+
+\begin{definition}\label{def:preserve}
+For \(H\leq V\) satisfying rank bounds \(\A_d\), say that the inclusion
+\emph{preserves rounding} if for every closed right-invariant
+\(S\leq\ell^2(H)^m\), every \(m\) and every \(0<t<1\),
+\begin{equation}\label{eq:preserve}
+                 P_t^V(S^V)=(P_t^H(S))^V .
+\end{equation}
+\end{definition}
+
+The definition is transitive by induction in stages. In the following
+test \(s,p_t\) denote orthogonal projections onto \(S,P_t^H(S)\),
+respectively, and also their induced projections when working over \(V\).
+For a projection \(q\) let \(q[k]=\diag(q,I_k)\).
+
+\begin{proposition}\label{prop:test}
+The inclusion \(H\leq V\) preserves rounding if and only if for all
+\(S\) as above, \(k\geq0\), and group matrices \(D=[A\ \ B]\) over
+\(V\) with \(m+k\) columns,
+\begin{equation}\label{eq:test}
+       \int_0^1\rk_V(Dp_t[k])\,dt\leq \rk_V(Ds[k]).
+\end{equation}
+For a fixed \(H\), preservation passes to intermediate overgroups and
+to directed unions of overgroups with a common denominator.
+\end{proposition}
+
+\begin{proof}
+Necessity follows from \eqref{eq:comparison} over \(V\) and the
+direct sum assertion. Conversely, given any \(V\)-rational space
+\(L\) in \(m\) coordinates, use its system \(Ax+By=0\) to choose
+\(D\) and \(k\). Projecting off \(\cl{\im B}\) in \eqref{eq:system}
+shows that
+\[
+       \rk_V(Dq[k])=\rk_V B+\dim_V\im q-\dim_V(L\cap\im q).
+\]
+Put \(R_t=(P_t^H(S))^V\). By \eqref{eq:average} the input dimensions
+cancel on using \eqref{eq:test}. For \(0<u<1\),
+\begin{align*}
+ \dim_V(L\cap S^V)-u\dim_V L
+ &\leq\int_0^1\dim_V(L\cap R_t)\,dt-u\dim_V L\\
+ &\leq\int_u^1\dim_V R_t\,dt=h_S(u).
+\end{align*}
+The second inequality uses \(\dim_V L\) on \((0,u)\) and
+\(\dim_V R_t\) on \((u,1)\). Inducing the optimizer over \(H\)
+attains the reverse bound. The two envelopes agree at every \(u\).
+Their left derivatives give equal greatest optimizer dimensions
+even at ties. Since the optimizer over \(V\) contains \(R_u\),
+faithfulness gives \eqref{eq:preserve}. Arbitrary \(k\) allows every
+auxiliary matrix \(B\) to be tested.
+
+For an intermediate overgroup, induce the test matrices and their
+projected inputs to the larger group. The ranks are unchanged. In a
+directed union the entries of each test matrix lie in a single stage,
+and inducing from that stage again preserves the ranks.
+\end{proof}
+
+
+\subsection{Finite index, commensuration and co-amenability}
+
+\begin{proposition}\label{prop:index}
+Let \(\A_d(V)\) hold. Finite subgroups of \(V\) and subgroups of
+finite index in \(V\) preserve rounding on inclusion. In the
+finite-index case restriction of a \(V\)-space also commutes with
+rounding in left coset coordinates.
+\end{proposition}
+\begin{proof}
+If \(H\) is finite, every equivariant projection on finitely many
+copies of \(\ell^2(H)\) is a matrix over \(\C H\). Its image and the
+induced image are rational. This proves the first assertion.
+
+For finite index, expansion in left cosets takes rational \(V\)-systems
+to rational \(H\)-systems. Suppose first that \(H\) is normal. With
+representatives \(a_i H\), right translation by \(g\in V\) acts by
+\[
+ a_i h\longmapsto a_j (a_j^{-1}a_i g)(g^{-1}hg).
+\]
+It permutes coordinates and combines a common automorphism of \(H\)
+with multiplication by units on the left. It preserves rationality
+and the optimization for a restricted \(V\)-space. Its greatest
+restricted optimizer \(L\) is therefore invariant under all of \(V\).
+
+This optimizer is rational over \(V\). Induce its \(H\)-system
+to \(V\) and take the closed image under the row of the representatives
+\(a_i\), acting blockwise on each original coordinate. The image is
+the closed right \(V\)-span of \(L\) in the original space, which is
+\(L\) itself. The two optimization scores on \(V\)-spaces differ by
+the index factor. Since restriction and this construction take
+maximizers to maximizers, greatestness gives commutation with
+restriction. For arbitrary finite index, pass to the normal core,
+which has finite index and is normal in both groups. Comparing
+restrictions to the core proves the claim. The changes between the
+two coset coordinate systems are permutations and left units.
+
+Restrict \(S^V\) back to \(H\). The identity coset and its complement
+form reducing summands for the restricted space. By restriction and
+the direct sum rule, the identity summand of the optimizer is exactly
+\(P_t^H(S)\). Right \(V\)-invariance gives the corresponding inclusion
+and projection on every translate \(Hg\). This proves
+\eqref{eq:preserve} without treating each \(Hg\) as a reducing
+\(H\)-summand.
+\end{proof}
+
+Call \(H\leq V\) \emph{commensurated} if \(H\cap gHg^{-1}\) has
+finite index in both \(H\) and \(gHg^{-1}\) for every \(g\in V\).
+Call \(H\) \emph{co-amenable} if the left action on \(\Omega=V/H\)
+has an invariant mean, that is, an invariant positive functional of
+value one on the constant function one in \(\ell^\infty(\Omega)\).
+
+\begin{theorem}\label{thm:commens}
+If \(\A_d(V)\) holds and \(H\leq V\) is commensurated and co-amenable,
+then the inclusion preserves rounding. In particular this holds for
+a normal subgroup with amenable quotient.
+\end{theorem}
+\begin{proof}
+We first construct finite nonempty \(H\)-invariant subsets \(F\) of
+\(\Omega\) with \(|KF|/|F|\) arbitrarily close to one for each finite
+\(K\ni1\) in \(V\). Every \(H\)-orbit is finite by commensuration.
+Write \(T_H f\) for the function obtained by averaging on each orbit,
+and let \(\mu\) be a \(V\)-invariant mean. If \(J\) has finite index
+in \(H\), then
+\[
+ T_H f(x)=\frac{1}{[H:J]}\sum_{h_i\in J\backslash H} T_J f(h_i x)
+\]
+using one representative per coset. This follows by passing to the
+finite permutation image on \(Hx\), counting each coset with its
+multiplicity. Thus \(\mu T_H=\mu T_J\). Apply the identity also
+to \(gHg^{-1}\) using the common intersection, to get
+\(\mu T_{gHg^{-1}}=\mu T_H\). Covariance under \(V\) makes
+\(\nu=\mu T_H\) invariant.
+
+The functional \(\nu\) belongs to the weak-star closed convex hull of
+the uniform \(H\)-orbit probabilities. Indeed its value on a bounded
+real function lies between the infimum and supremum of the orbit
+averages, which rules out separation. As \(\lambda\) runs through finite
+convex combinations of those probabilities, the tuples
+\((g\lambda-\lambda)_{g\in K}\) therefore have zero in their weak
+closure in the finite sum of \(\ell^1(\Omega)\) spaces. By convex
+separation we can arrange
+\(\sum_{g\in K}\|g\lambda-\lambda\|_1<\eps\).
+For the finite \(H\)-invariant sets \(F_s=\{x:\lambda(x)>s\}\),
+\[
+ \int_0^\infty |F_s|\,ds=1,\qquad
+ \int_0^\infty\sum_{g\in K}|gF_s\mathbin{\triangle}F_s|\,ds
+ =\sum_{g\in K}\|g\lambda-\lambda\|_1 .
+\]
+Some nonempty level set has \(|KF_s|<(1+\eps)|F_s|\).
+For a normal subgroup with amenable quotient we may instead take
+quotient F{\o}lner sets directly.
+
+We next describe what these windows do to an induced projection.
+Use \(s,p_t\) as in Proposition~\ref{prop:test}. A window is a union
+of double cosets \(HgH\) in \(V\) when lifted from \(\Omega\), hence
+reduces both projections by the decomposition into right translates.
+Put
+\[
+ J=H\cap gHg^{-1},\qquad J'=g^{-1}Jg.
+\]
+In left coset coordinates \(h_i gH\), with \(h_i J\) running through
+\(H/J\), the block of \(S^V\) on \(HgH\) is
+\begin{equation}\label{eq:double}
+ \ind{J'}{H}\!\left(\Ad_{g^{-1}}(\Res^H_J S)\right).
+\end{equation}
+Indeed the coordinate \(h_i j\) in the restricted copy becomes
+\(h_i g(g^{-1}jg)\) on \(Hg\). Taking right translates of \(Hg\)
+by representatives for \(J'\backslash H\) gives all the copies in
+\eqref{eq:double}. This identifies subspaces even for projections
+outside the group algebra. Both restriction and induction here have
+finite index. Proposition~\ref{prop:index} and the direct sum rule
+therefore identify the rounding of \(\im s_F\) with
+\(\im(p_t)_F\), where subscripts indicate the window restrictions.
+The same holds with identity padding.
+
+Choose \(K\) containing the support of \(D\) and \(1\). The part
+\(D_F\) from \(F\) to \(KF\) is a finite matrix over \(\C H\) by coset
+expansion. Since \(F\) reduces the projections, all outputs of \(Dq[k]\)
+from \(F\) lie in \(KF\) for \(q=s,p_t\). Lemma~\ref{lem:compression}
+and \eqref{eq:comparison} on the window give
+\begin{align*}
+ |F|\int_0^1 \rk_V(Dp_t[k])\,dt
+ &\leq \int_0^1\rk_H\bigl(D_F(p_t[k])_F\bigr)\,dt\\
+ &\leq \rk_H\bigl(D_F(s[k])_F\bigr)
+ \leq |KF|\rk_V(Ds[k]).
+\end{align*}
+Divide by \(|F|\) and let the expansion tend to one. This gives
+\eqref{eq:test}. Commensuration was used both in constructing
+the windows and in identifying their rounded subspaces.
+\end{proof}
+
+
+\section{Permanence for actions on trees}\label{sec:permanence}
+
+\begin{theorem}\label{thm:tree}
+Suppose \(G\) acts without inversions on a tree, \(\A_d(G_v)\)
+holds at every vertex, and the inclusion of each edge stabilizer
+into each endpoint stabilizer preserves rounding. Then \(\A_d(G)\)
+holds, and every vertex inclusion \(G_v\leq G\) preserves rounding.
+For full inputs the maximum in Theorem~\ref{thm:cut} can be attained
+by rational spaces.
+\end{theorem}
+
+\subsection{One parameter for the entire operator}
+For the moment consider only the incidence operator \(C\).
+Choose maximizing spaces \(L_i\) in \eqref{eq:cut} and set
+\(L_i(t)=P_t^{H_i}(L_i)\) at the \emph{same} \(t\) for every block.
+All \(H_i\) inherit \(\A_d\) from the vertex groups. At a vertex
+\(v\), transport, the endpoint assumption and direct sums give
+\[
+ \bigoplus_{\alpha\in I_v} (L(t))_\alpha
+ =P_t^{G_v}\left(\bigoplus_{\alpha\in I_v} L_\alpha\right).
+\]
+By \eqref{eq:comparison} applied to the joint row \(C_v\),
+\(\int_0^1\dim_{G_v}W_v(L(t))\,dt\leq\dim_{G_v}W_v(L)\).
+Equation~\eqref{eq:average} preserves each input dimension on average.
+Consequently
+\begin{equation}\label{eq:objective}
+                 \int_0^1\Phi(L(t))\,dt\geq\Phi(L).
+\end{equation}
+For full inputs every integrand is bounded above by \(\Phi(L)\).
+Equality follows almost everywhere. Each \(L_i(t)\) and every vertex
+image \(W_v(L(t))\) is rational by Lemma~\ref{lem:systems}. Hence
+both the maximum and \(\rk_G C\) belong to \(d^{-1}\Z\).
+
+Now restrict one dangling block at \(v\) to \(S\), leaving the other
+inputs full. Write \(\mathcal U_t\) for the domain after replacing \(S\)
+by \(P_t^{G_v}(S)\). Monotonicity in \eqref{eq:functor} ensures
+admissibility of \(L(t)\) in the new problem. Its maximum may depend
+on \(t\), but \eqref{eq:objective} gives
+\[
+  \int_0^1\dim_G(\ker C\cap\mathcal U_t)\,dt
+  \geq \dim_G(\ker C\cap\mathcal U).
+\]
+Subtract from the averaged input dimensions to obtain
+\begin{equation}\label{eq:analytic}
+      \int_0^1\rk_G(C|_{\mathcal U_t})\,dt
+      \leq \rk_G(C|_{\mathcal U}).
+\end{equation}
+This proof has used rounding only over the stabilizers.
+
+\begin{remark}
+A common parameter is essential to this argument. Over \(\Z\), in
+Fourier coordinates let \(S\) be supported on half the circle.
+A rational subspace in one coordinate is zero or full, since a Laurent
+polynomial matrix has constant rank off a finite set, and
+\eqref{eq:system} identifies the projected solution dimension there.
+Thus \(P_t(S)\) is full for \(t\leq1/2\) and zero otherwise. The row
+\([1\ \ 1]\) on \(S\oplus S\) has image dimension \(1/2\). A common
+parameter preserves this mean, whereas independent uniform parameters
+give mean image dimension \(3/4\).
+\end{remark}
+
+\subsection{Paths and group matrices}
+We record the presentation conventions for tree actions, as in
+Bass--Serre theory \cite{Serre}. Choose lifts of vertices along a
+spanning tree of the quotient graph. A lift of an oriented edge goes
+from \(v\) to \(t_e w\), where \(t_e=1\) on the spanning tree.
+Use \(t_{\bar e}=t_e^{-1}\) in the opposite orientation. For
+\(h\in G_e\) at the initial end, the terminal embedding is
+\(h\mapsto t_e^{-1}h t_e\).
+
+The vertex groups and the \(t_e\)'s generate \(G\) subject to the
+vertex laws and these edge identifications. Indeed, follow a path
+from a base lift to its translate. At each vertex a stabilizer element
+takes the prescribed lift of the next incident edge to the actual
+one. The discrepancy at the last vertex is a stabilizer element.
+Conversely a relation represented by a closed lifted walk of positive
+length has a backtrack in the tree. The intervening vertex element
+fixes that edge, so the edge relation moves it across and cancels the
+two traversals. Repetition leaves a vertex relation.
+
+We also use the reverse construction for a graph of groups with
+injective edge maps. In a path word fix representatives of the left
+cosets of each departing edge image in its vertex group. Divide each
+departure label as a representative times an edge element. Move the
+latter through the edge, cancelling an inverse pair whenever the
+intervening representative is trivial. To see the reduced path test,
+act by appending letters to these reduced words with a terminal vertex
+label. A vertex letter multiplies that label. An appended edge performs
+the indicated division, followed by a cancellation if needed. Appending
+the inverse edge undoes the operation, and moving an edge element
+across before appending gives the same division and terminal label.
+Thus the operations respect the defining relations. Acting on the
+empty path shows that a reduced path of positive length cannot equal
+a vertex label. The graph of based paths modulo terminal vertex labels,
+with edges given by one further traversal modulo its edge subgroup,
+is connected and has no reduced circuit. This is the associated tree.
+The same test proves injectivity of connected subgraph groups, choosing
+compatible spanning trees.
+
+\begin{lemma}[Rectangular linearization]\label{lem:linear}
+Fix a base vertex \(v\) and \(D\in M_{u,m}(\C G)\).
+There is a finite incidence operator \(C\) with \(b\) auxiliary
+coordinates and \(b\) auxiliary rows such that for any induced
+input projection \(q\) from \(G_v\),
+\begin{equation}\label{eq:linear}
+          \rk_G\bigl(C\diag(q,I_b)\bigr)=b+\rk_G(Dq).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Place the original inputs and outputs at the base vertex. Express each
+monomial as successive vertex multiplications and edge shifts in the
+order in which they act on the input. Spanning-tree paths allow all
+changes of vertex without a shift, and either orientation is available
+for each remaining edge. Each word starts and ends at the base vertex.
+
+For a vertex multiplication by \(a\) introduce a dangling variable
+\(z\) and equation \(z-a z_{\rm old}=0\). For a traversal introduce an
+edge coordinate \(y\) and an arrival variable \(z\). With departure and
+arrival shifts \(h_0,h_1\), impose
+\[
+                 h_0 y-z_{\rm old}=0,\qquad z-h_1y=0
+\]
+at the respective vertices. Reversal interchanges the shifts. Form the
+output rows as the scalar linear combinations of terminal variables.
+Use fresh coordinates for each occurrence, then stack all traversals
+of each geometric edge orbit into its single joint input block before
+applying \eqref{eq:cut}. The rows at each vertex are likewise collected.
+
+Permuting the scalar coordinates back into construction order for
+elimination gives the matrix
+\[
+ \begin{pmatrix}D_0 q&B\\ C_0 q&T\end{pmatrix},
+ \qquad T\text{ triangular with group units on the diagonal}.
+\]
+The inverse of \(T\) is bounded. Invertible row and column operations
+give diagonal blocks \(T\) and
+\((D_0-BT^{-1}C_0)q=Dq\), the latter by substitution of the auxiliary
+equations. No pivot has to commute with \(q\). Only finitely many
+paths are used, even if the quotient graph is infinite.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tree}]
+First take \(q=I_m\) in \eqref{eq:linear}. The full-input argument
+above gives \(\A_d(G)\) by subtracting \(b\). Now choose any vertex
+as base, put \(q=s[k]\) and then \(q=p_t[k]\), and apply
+\eqref{eq:analytic} with all padding and auxiliary inputs full.
+The integer \(b\) cancels by \eqref{eq:linear}, giving \eqref{eq:test}
+for the vertex inclusion. Proposition~\ref{prop:test} proves the
+remaining assertion.
+\end{proof}
+
+
+\begin{corollary}[Sharpness]\label{cor:sharp}
+For any action as above without inversions, if \(d=d_G<\infty\) and
+\(\A_d(G)\) holds, then
+\begin{equation}\label{eq:sharp}
+          \Lambda(G)=\sum_v\Lambda(G_v)=d^{-1}\Z .
+\end{equation}
+The equality holds also when every rank group is formed with rational
+coefficients. In particular it holds under the hypotheses of
+Theorem~\ref{thm:tree} with \(d=d_G\).
+\end{corollary}
+\begin{proof}
+A finite subgroup preserves the finite subtree spanned by one of
+its orbits. The centre of this subtree is a vertex or an edge, and
+inversions are excluded. Thus it fixes a vertex. The finite averaging
+projections from Section~\ref{sec:ordered} and induction give
+\[
+ d^{-1}\Z\ \subseteq\ \sum_v\Lambda(G_v)\
+ \subseteq\ \Lambda(G)\ \subseteq\ d^{-1}\Z .
+\]
+The projections have rational coefficients.
+\end{proof}
+
+\begin{remark}[Finite witnesses]\label{rem:witness}
+For full inputs, any list of rational systems in \eqref{eq:cut} gives
+a lower bound on nullity in terms of stabilizer ranks, by
+Lemma~\ref{lem:systems}. At least one finite list attains equality.
+There is a conditional search procedure for matrices over \(\Q G\).
+Assume the same argument applies using systems over the rational
+group algebras, including the corresponding preservation hypotheses.
+Assume also effective group and subgroup coordinates, equality tests
+and stabilizer rank oracles. Enumerate these systems, retaining the
+best lower bound. Interleave the search with the upper bounds
+\[
+          \tr_G\bigl((I-C^*C/M^2)^j\bigr),\qquad j=1,2,\ldots,
+\]
+where \(M>\|C\|\) is a rational bound obtained from the absolute
+coefficient sums. Spectral calculus gives decrease to the kernel
+dimension, and group operations compute each trace. A gap strictly
+below \(1/d\) certifies equality of the best lower bound with the true
+nullity. Attainment ensures termination under the stated assumptions.
+Complex rational systems alone do not provide this enumeration.
+\end{remark}
+
+\section{Free quotients and graph products}\label{sec:quotients}
+
+\begin{corollary}\label{cor:free}
+Let \(\phi:G\to F\) be a homomorphism to a free group with kernel
+\(N\). If \(\A_d(N)\) holds, then \(\A_d(G)\) holds and \(N\leq G\)
+preserves rounding.
+\end{corollary}
+\begin{proof}
+Pull back the action on the Cayley tree of \(F\). Every vertex and
+edge stabilizer is \(N\), even when \(\phi\) is not surjective.
+The endpoint maps are isomorphisms up to transport, so apply
+Theorem~\ref{thm:tree}.
+\end{proof}
+
+There is a short formula when \(G/N\) has free basis
+\(\bar t_1,\ldots,\bar t_a\). Set \(t_0=1\) and let \(A_i\) be
+\(u\)-by-\(m\) matrices over \(\C N\). For
+\(D=\sum_{i=0}^a A_i t_i\) we have
+\begin{equation}\label{eq:free}
+ \dim_G\ker D=\max_{L\leq\ell^2(N)^m}
+ \left(\dim_N L-\dim_N\cl{\sum_{i=0}^{a} A_i\,\Ad_{t_i}L}\right).
+\end{equation}
+The maximum runs over closed right-invariant subspaces. To see this,
+join input nodes \(f\in G/N\) to output nodes \(\bar t_i f\) in a
+second copy of \(G/N\). Contracting the identity matching gives a
+free Cayley tree, so the bipartite graph is itself a tree. At output
+\(1\) the adjacent input fibre on \(Nt_i^{-1}\) contributes
+\(A_i t_i L t_i^{-1}\). Every \(L\) gives a lower bound by
+\eqref{eq:dimension}. For equality take the closed restriction of
+\(\ker D\) to the identity input. Cut one incidence and retain the
+component containing its input node. The only output is the indicated
+contribution, as in Theorem~\ref{thm:cut}. If \(\A_d(N)\) holds, the
+common parameter argument of Section~\ref{sec:permanence} applies
+to the copies related by conjugation, giving a rational witness.
+
+\subsection{Clique preimages}
+Let \(P\) be the graph product of groups \(P_v\) on a simplicial
+graph \(\Gamma\). It is their free product with commutation relations
+between adjacent factors. For \(S\) a full subgraph let \(P_S\) be
+the subgroup it generates. Killing all other factors is a retraction.
+For \(\phi:G\to P\) and \(g\in P\), put
+\[
+                     G(g,S)=\phi^{-1}(gP_Sg^{-1}).
+\]
+A clique means a complete full subgraph, including the empty one.
+
+\begin{theorem}\label{thm:clique}
+Suppose \(\Gamma\) is finite, all factors \(P_v\) are amenable,
+and \(\A_d(G(g,S))\) holds for every \(g\in P\) and every clique
+\(S\). Then \(\A_d(G)\) holds, and \(G(g,S)\leq G\) preserves
+rounding for every \(g\) and every full subgraph \(S\).
+For infinite \(\Gamma\) the rank conclusion holds under the same
+hypotheses on finite cliques.
+\end{theorem}
+\begin{proof}
+For a complete graph the rank conclusion is a hypothesis.
+Every full subgroup is normal with amenable quotient, and the
+corresponding assertion for the preimage follows by taking a subgroup
+of that quotient. Apply Theorem~\ref{thm:commens}.
+
+Otherwise choose a vertex \(v\) with a nonneighbor. Write \(\Delta\)
+for the deletion of \(v\) and \(L\) for its link. The presentation
+and the retractions give
+\[
+              P=P_\Delta*_{P_L}(P_L\times P_v).
+\]
+Pull back the action on its tree. The two vertex types correspond
+to proper full subgraphs, the deletion and the star. Conjugate the
+image of each vertex stabilizer into the associated subgroup. Its
+clique preimages are among the groups in the hypothesis, since all
+conjugates were included. The edge stabilizers at that vertex are
+preimages of conjugates of the full link subgroup there. By induction
+on the vertex count, the vertex stabilizers satisfy \(\A_d\) and the
+incident inclusions preserve rounding. Theorem~\ref{thm:tree} gives
+the rank bound and preservation for all vertex stabilizers.
+
+For a specified \(S\), choose the splitting at an omitted vertex with
+a nonneighbor if possible. Then \(G(g,S)\) lies in the corresponding
+conjugate deletion preimage. Use induction there and transitivity.
+If every omitted vertex is universal, the omitted factors split off
+as a direct product with amenable product group. Apply the normal
+case of Theorem~\ref{thm:commens}. Finally each matrix for an infinite
+graph is supported in the preimage of a finite full subgraph, which
+proves the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:mixed}
+If all factors are right-orderable and amenable, the hypothesis
+\(\A_d(\ker\phi)\) suffices for the rank conclusion. If some factors
+are finite and the others right-orderable amenable, it suffices to
+check the preimages of all conjugates of cliques consisting only of
+finite factors, including the empty clique.
+\end{corollary}
+\begin{proof}
+For a finite clique project its direct product onto the factors of
+the ordered type, after conjugating back. The kernel in the clique
+preimage is exactly the indicated finite-factor preimage, and the
+image is a subgroup of a right-orderable amenable product.
+Apply Lemma~\ref{lem:order} and Theorem~\ref{thm:window}.
+\end{proof}
+
+\subsection{A test for an infinite edge group}
+
+\begin{proposition}\label{prop:freeimage}
+Suppose \(\A_d(V)\) and \(\psi:V\twoheadrightarrow F\), where \(F\)
+is free of finite rank. For each finitely generated \(H\leq F\),
+the full preimage \(\psi^{-1}(H)\leq V\) preserves rounding.
+\end{proposition}
+\begin{proof}
+We recall the covering argument for Hall's free factor theorem
+\cite{Hall}. In the right multiplication graph on \(H\backslash F\),
+retain the basepoint and the paths reading a finite generating set
+of \(H\), with their reverses. The resulting connected finite graph
+has loop subgroup exactly \(H\), by the coset test in the original
+graph and the generating loops. For each basis label the existing
+edges describe a partial permutation. Match the missing starts to
+the missing ends for that label on the same vertices. The completed
+covering corresponds to a finite-index subgroup \(F'\) containing \(H\).
+A spanning tree of the original subgraph still spans the completion.
+Reading the non-tree edges gives a basis of \(F'\) containing a basis
+of \(H\), so \(F'=H*H'\) for a free group \(H'\).
+
+Pull back the tree of this splitting to \(V'=\psi^{-1}(F')\).
+Its vertex groups inherit \(\A_d\) from \(V\). The edge group is the
+kernel of \(\psi\), and its inclusions preserve rounding by
+Corollary~\ref{cor:free} at the two vertex groups. Hence
+Theorem~\ref{thm:tree} gives preservation into \(V'\), followed by
+Proposition~\ref{prop:index} into \(V\). If \(H=F'\) the last step
+alone suffices. The proof uses the whole preimage of \(H\).
+\end{proof}
+
+
+\section{Closure from smaller stabilizers}\label{sec:closure}
+
+The first criterion uses a single normal subgroup of \(G\).
+The second allows local filtrations at the vertices without a
+homomorphism on \(G\) realizing all their first quotients.
+
+\subsection{Intersections with a normal subgroup}
+
+\begin{theorem}\label{thm:normal}
+Let \(G\) act without inversions on a tree and \(d=d_G<\infty\).
+For \(N\triangleleft G\) put \(K_v=N\cap G_v\) and \(J_e=N\cap G_e\).
+Suppose \(\A_d(K_v)\) holds at every vertex and each inclusion
+\(J_e\leq K_v\) at either endpoint preserves rounding.
+Then \eqref{eq:sharp} holds in each of the following cases.
+\begin{enumerate}
+\item The quotient \(G/N\) is right-orderable and amenable.
+Subgroups of additive rational vector spaces are examples.
+\item The quotient embeds in a graph product of right-orderable
+amenable groups. This includes free groups.
+\item The quotient is built from the trivial group by successive
+extensions with quotients as in \textup{(i)} or \textup{(ii)} and
+by directed unions.
+\end{enumerate}
+In \textup{(ii)} one may also allow finite factors provided the
+preimages in \(G\) of all conjugates of finite-factor cliques satisfy
+\(\A_d\), as in Corollary~\ref{cor:mixed}.
+\end{theorem}
+
+\begin{proof}
+Restrict the action to \(N\). Its stabilizers are precisely the
+intersections in the hypotheses. Theorem~\ref{thm:tree} gives
+\(\A_d(N)\), even when the restricted action has infinitely many more
+orbits. In (i) use Theorem~\ref{thm:window}. In (ii) compose the
+quotient map with the embedding and use Theorem~\ref{thm:clique}
+and Corollary~\ref{cor:mixed}. In (iii) pull the construction back
+through \(G\to G/N\). At a successor step the preimage of the
+preceding group is normal in the next preimage with the stated
+quotient. At a union step use finite support. In all cases the
+resulting \(\A_d(G)\) gives \eqref{eq:sharp} by
+Corollary~\ref{cor:sharp}.
+\end{proof}
+
+The hypotheses concern the residual edge inclusions at both endpoints.
+For these one may combine the finite, commensurated co-amenable and
+full free preimage tests by transitivity. The vertex rank bounds alone
+do not verify the inclusions. For a separate finite-index step of
+index \(l\), a preceding bound \(\A_{d_0}\) gives \(\A_{ld_0}\)
+by restriction, which suffices for \(\A_d\) if \(ld_0\mid d\).
+No such divisibility is automatic. For a single integral quotient,
+\eqref{eq:interval} applies to the resulting kernel even when that
+kernel is nonamenable.
+
+\subsection{Local filtrations and removal of loops}
+
+Let \(G\) be the fundamental group of a connected graph of groups
+with injective edge maps. Write \(V_v\) for the vertex groups and
+\(\iota_{e,v}:E_e\hookrightarrow V_v\) for the two maps of each
+abstract edge group, distinguishing the two incidences of a loop.
+Suppose each vertex has a finite filtration
+\begin{equation}\label{eq:flag}
+ V_v=V_{v,0}\supseteq V_{v,1}\supseteq\cdots
+        \supseteq V_{v,h_v}=K_v .
+\end{equation}
+Every term is to be normal in the \emph{whole} \(V_v\), and each
+successive quotient is torsion-free abelian. The list on \(E_e\)
+at an incidence is \((\iota_{e,v}^{-1}V_{v,j})_{j=0}^{h_v}\).
+
+\begin{theorem}[Local filtrations]\label{thm:flags}
+Suppose \(d=d_G<\infty\). On each abstract edge the two lists agree
+as lists of subgroups after deleting consecutive repetitions. Write
+\(J_e\) for their common last term. If \(\A_d(K_v)\) holds at every
+vertex and the maps \(J_e\to K_v\) at both incidences preserve rounding
+on inclusion of their images, then
+\[
+               \Lambda(G)=\sum_v\Lambda(V_v)=d^{-1}\Z .
+\]
+No uniform bound on the lengths \(h_v\) is required.
+\end{theorem}
+
+\begin{proof}
+\emph{Passing to a tree of groups.}
+Kill the vertex groups in the presentation of
+Section~\ref{sec:permanence}. The quotient is free on the edges off
+a spanning tree. By Corollary~\ref{cor:free} it suffices to prove
+\(\A_d\) for its kernel. In the quotient graph of this kernel acting
+on the original tree, lifts of a given base vertex or edge are indexed
+by the free group, since all stabilizers map trivially. Each index
+carries a copy of the spanning tree. Every remaining edge shifts
+the index by its own free generator. Contracting the copies gives
+the free Cayley tree. Thus the graph before contraction is also a
+tree, with copies of the original groups. By the presentation and
+connected subgraph injectivity, the kernel is a directed union of
+the groups of finite connected subtrees. We may work on each of
+these separately.
+
+\emph{Matching the steps.}
+On a finite tree, insert repetitions to give all lists the same length
+and to make the two pullbacks at each edge agree at every step.
+Root the tree and suppose a connected part is already aligned. When
+adjoining a child, its parent edge specifies a list of strict changes
+on each side. These lists of changes have identical successive
+subgroups. Match the strict changes in order. In each interval before,
+between or after matched changes, interleave the remaining steps.
+Repeat the entire old tree during a child-only step, and repeat the
+child during an old-only step. This preserves all earlier matches and
+also works when the parent edge has no strict changes.
+
+\emph{Induction on the aligned length.}
+We prove the bound \(\A_d\) for such finite aligned trees, using the
+same integer \(d\) throughout. At length zero apply
+Theorem~\ref{thm:tree}. For positive length denote the first common
+edge kernel by \(E_{e,1}\). Set
+\[
+ A_v=(V_{v,0}/V_{v,1})\otimes_{\Z}\Q,\qquad
+ B_e=(E_e/E_{e,1})\otimes_{\Z}\Q.
+\]
+The edge quotient embeds at both ends, and rationalization preserves
+these injections. Each vertex quotient embeds in its rationalization
+by torsion-freeness. Adjoin vertices one at a time. If \(A\) is the
+space already constructed and the new maps are \(i:B_e\to A\) and
+\(j:B_e\to A_v\), take
+\[
+               (A\oplus A_v)/\{(i(z),-j(z)):z\in B_e\}.
+\]
+The difference subspace meets each summand trivially since \(i,j\)
+are injective. By induction every vertex space still embeds.
+The vertex maps into the final additive rational space agree on every
+edge, hence give a group homomorphism with first kernel exactly
+\(V_{v,1}\) on each vertex. There is no closing edge on which scales
+must be reconciled.
+
+The kernel of this homomorphism acts with vertex groups conjugate to
+\(V_{v,1}\) and edge groups conjugate to \(E_{e,1}\). Changing lifts
+at an incidence may conjugate the inclusion by an element of the old
+vertex group \(V_v\). Normality of every term in \(V_v\) ensures that
+the remaining inverse images are unchanged, and conjugation preserves
+the last inclusion tests. The tails are therefore already aligned
+with length one less. Pass again to a tree of groups by the free
+quotient construction and restrict to finite subtrees. These operations
+copy the aligned tails without inserting further steps. Induction,
+directed unions and Corollary~\ref{cor:free} give \(\A_d\) for the
+kernel. The image in the rational space is right-orderable and
+amenable, so Theorem~\ref{thm:window} proves the bound for the finite
+aligned tree group.
+
+Returning through the initial directed union and free quotient proves
+\(\A_d(G)\). Corollary~\ref{cor:sharp} gives the required equality.
+No intermediate group needed its own sharp denominator.
+\end{proof}
+
+\begin{corollary}\label{cor:finiteabelian}
+For a graph of finite-by-free-abelian vertex groups with arbitrary
+injective edge maps and \(d_G<\infty\), equality \eqref{eq:sharp} holds.
+\end{corollary}
+\begin{proof}
+At each vertex use its finite normal kernel with free abelian quotient.
+The kernel is precisely the set of torsion elements there. Both
+injective edge maps detect exactly the torsion elements of the edge
+group. Thus the last edge subgroups agree and are finite. Finite
+vertex kernels have the required rank bound by ordinary matrix rank
+divided by the group order, and Proposition~\ref{prop:index} gives
+the inclusion tests. Apply Theorem~\ref{thm:flags}.
+\end{proof}
+
+More generally an infinite cyclic edge may first be detected at
+different depths at its ends. Its first nonzero image in a torsion-free
+abelian layer is injective. The same argument works modulo the finite
+kernel for a finite-by-infinite-cyclic edge, or for a free abelian
+edge detected injectively in a single step at each end. In each case
+the condition concerns the actual pulled-back subgroups, and the
+tests on the last terms remain in force.
+
+
+\section{Unequal powers and nonamenable vertex kernels}\label{sec:loops}
+
+Fix a prime \(p\), an integer \(b>1\) coprime to \(p\), and the free
+group \(F=F(c,z)\). We consider two finitely generated groups in
+which the regular rank of a finite-subgroup average differs from its
+rank in every finite image.
+
+\subsection{An affine quotient}
+Start with \(V=C_p(a)\times\langle x\rangle\times F\), with \(x\)
+of infinite order. Attach two loop edges with stable letters \(t,s\)
+to obtain \(G\) with the additional relations
+\begin{equation}\label{eq:loops}
+ \begin{aligned}
+       t x^p t^{-1}&=x^b, &\qquad t c t^{-1}&=c,\\
+       s x s^{-1}&=ax,   & s c s^{-1}&=c .
+ \end{aligned}
+\end{equation}
+The two copies of \(\Z^2\) map by the indicated pairs of generators
+at each end. The \(x\)-coordinate and the power of \(c\) detect both
+coordinates injectively, including for the pair \(ax,c\).
+The vertex embeds. Its finite subgroups lie in \(C_p(a)\), so
+the fixed-vertex argument gives \(d_G=p\).
+
+\begin{proposition}\label{prop:affine}
+For the group \eqref{eq:loops},
+\(\Lambda(G)=\Lambda(V)=p^{-1}\Z\).
+Every homomorphism from \(G\) to an additive rational vector space
+kills \(x\). Each incident edge image in \(V\) has infinite index
+and is neither commensurated nor co-amenable.
+\end{proposition}
+\begin{proof}
+The first relation gives \((p-b)\) times the image of \(x\) equal
+to zero in any abelian quotient, proving the height assertion.
+Instead map to the affine group of the rational line by
+\[
+ x(r)=r+1,\qquad t(r)=(b/p)r,\qquad a,s,c,z\longmapsto 1 .
+\]
+Dilation conjugates translation by \(p\) to translation by \(b\).
+The other relations hold as well. The image has a torsion-free
+abelian translation subgroup with infinite cyclic scale quotient.
+It is right-orderable and amenable by Lemma~\ref{lem:order}.
+It is nonabelian, so it cannot embed in an additive vector space.
+
+The intersection of the kernel with \(V\) is
+\(K=C_p(a)\times F\), infinite and nonamenable. It satisfies
+\(\A_p\) by Corollary~\ref{cor:free} with finite kernel \(C_p(a)\).
+Each edge intersection is \(\langle c\rangle\). Its inclusion factors as
+\[
+      \langle c\rangle\ \leq\ C_p(a)\times\langle c\rangle\
+                            \leq\ C_p(a)\times F .
+\]
+The first step has index \(p\). The second is the full preimage of
+a cyclic subgroup of \(F\). Propositions~\ref{prop:index}
+and~\ref{prop:freeimage} verify both steps. Apply
+Theorem~\ref{thm:normal} to obtain the rank equality.
+
+Under projection to \(F\) every incident edge image projects onto
+\(\langle c\rangle\), an infinite-index subgroup. Its intersection
+with \(z\langle c\rangle z^{-1}\) is trivial by free reduction.
+The intersection of an edge image with its \(z\)-conjugate therefore
+has infinite index in that image. A mean on the vertex coset space
+would descend to an invariant mean on \(F/\langle c\rangle\).
+Averaging any bounded function on \(F\) first over the cyclic fibres
+with a translation-invariant mean, then over that quotient, would
+give an invariant mean on \(F\). A cyclic mean exists by a weak-star
+limit point of interval averages. To see the contradiction, let
+\(W_r\) be the words beginning with \(r\) in reduced form. For
+\(r=c,z\) the disjoint union \(W_r\sqcup rW_{r^{-1}}\) is \(F\).
+The four disjoint starting-letter sets would have total mass two.
+\end{proof}
+
+One may replace the cyclic factor by a free abelian lattice and add
+commuting translation directions to the edge lattices. Whenever
+the maps of the translation lattices at both ends are injective
+and the remaining \(c\)-factor is fixed, projection of the vertex
+to its lattice leaves the same edge kernels and the same bottom tests.
+Theorem~\ref{thm:flags} then applies without an affine realization.
+
+\subsection{Two layers and a change of depth}
+Replace \(\langle x\rangle\) in \(V\) by the integral Heisenberg group
+\(A\) with product
+\[
+ (i,j,k)(i',j',k')=(i+i',j+j',k+k'+ij').
+\]
+Set \(X=(1,0,0)\), \(Y=(0,1,0)\), \(x=(0,0,1)\). Thus
+\(XYX^{-1}Y^{-1}=x\). The first two coordinates and then the centre
+show that \(A\) is torsion-free. The projection to \(\Z^2\) does not
+split, since central changes to the two lifts leave their commutator
+unchanged. In the section \((i,j,0)\), multiplication on the left by
+\((u,v,0)\) contributes \(x^{uj}\) in \eqref{eq:section}.
+
+Impose \eqref{eq:loops} with this central \(x\). Optionally attach a
+third loop with
+\begin{equation}\label{eq:change}
+                   w x w^{-1}=X,\qquad w c w^{-1}=c .
+\end{equation}
+All the indicated edge maps remain injective, and \(d_G=p\) as before.
+Use the vertex filtration
+\[
+ C_p\times A\times F
+ \ \supseteq\ C_p\times\langle x\rangle\times F
+ \ \supseteq\ C_p\times F .
+\]
+Both terms are normal in the original vertex group. The layers are
+\(\Z^2\) and \(\Z\). Write \(E=\Z^2\) for the abstract edge group
+and \(J\) for its second cyclic factor, mapped to \(\langle c\rangle\).
+The complete lists are
+\[
+\begin{array}{lccc}
+\toprule
+ \text{Incidence} & \text{Initial} & \text{After layer 1} & \text{After layer 2}\\
+\midrule
+ \text{Either end of either loop in \eqref{eq:loops}} & E & E & J \\
+ x\text{ end of \eqref{eq:change}} & E & E & J\\
+ X\text{ end of \eqref{eq:change}} & E & J & J\\
+\bottomrule
+\end{array}
+\]
+Repetitions on one and the same vertex cannot make its second step
+coincide with its first. On an edge joining two lifted copies, use the
+first step of the \(x\)-side alone, then its second together with the
+first on the \(X\)-side, then the second on the \(X\)-side alone.
+The two edge lists now agree throughout. Theorem~\ref{thm:flags}
+and the bottom inclusions in Proposition~\ref{prop:affine} give
+\(\Lambda(G)=p^{-1}\Z\), with or without the third loop.
+
+In either family replace \(F\) by \(F(c_1,c_2,z)\) and require each
+stable letter to fix both \(c_1,c_2\). The edges become
+\(\Z\times F(c_1,c_2)\), with bottom group \(H=F(c_1,c_2)\).
+The same proof works using the full preimage of this free factor.
+Killing \(c_2\) gives the previous obstruction to co-amenability.
+
+\subsection{What finite quotients miss}
+
+\begin{proposition}\label{prop:finite}
+In both families, including the extra loop and the free factor
+variant, every finite image kills \(a\). Every finite-index subgroup
+contains this element of order \(p\). In particular none of these
+groups is virtually torsion-free.
+\end{proposition}
+\begin{proof}
+Let \(m\) be the order of the image of \(x\). The first conjugacy
+in \eqref{eq:loops} gives
+\[
+         \frac{m}{\gcd(m,p)}=\frac{m}{\gcd(m,b)}.
+\]
+The common divisor divides both \(p\) and \(b\), so it is one.
+If the image of \(a\) were nontrivial, it would have order \(p\)
+and commute with the image of \(x\). Their coprime orders imply that
+the image of \(ax\) has order \(pm\). This contradicts the second
+conjugacy, also when \(m=1\). The kernel of the finite coset action
+of any finite-index subgroup is contained in that subgroup.
+\end{proof}
+
+The average \(p^{-1}\sum_{j=0}^{p-1}a^j\) therefore has regular
+rank \(1/p\) and rank one in every finite quotient. The order argument
+uses two powers of the \emph{same} element. For \(p=2,b=3\) it applies
+to \(t x^2t^{-1}=x^3\). Replacing the right side by \(y^3\) for
+an independent commuting generator \(y\) in a rank-two vertex lattice
+still allows the filtration proof of the rank bound. The finite-image
+conclusion can fail. In the symmetric group on four letters take
+\[
+ x=(12)(34),\qquad a=(13)(24),\qquad s=(24),\qquad y=t=c=z=1 .
+\]
+Then \(x^2=y^3=1\), \(a\) commutes with \(x\), and
+\(sxs^{-1}=(14)(23)=ax\), while \(a\ne1\).
+
+\begin{remark}
+The examples illustrate sufficient criteria. In the displayed direct
+products one can also factor the original edge inclusions. With
+\(A\) cyclic or Heisenberg and \(H\) the indicated free factor, insert
+\(C_p\times A\times H\) in the vertex, using
+Proposition~\ref{prop:freeimage}. The vertex bound follows from
+Theorem~\ref{thm:window} for the abelian layers and
+Corollary~\ref{cor:free} for the free quotient. The central edge
+images are normal in the inserted group with amenable quotient.
+For the \(X\)-end of \eqref{eq:change} insert also
+\(C_p\times\langle X,x\rangle\times H\), the kernel of the second
+Heisenberg coordinate in that group. This gives two normal steps
+with amenable quotients. Hence Theorem~\ref{thm:tree} also applies
+by transitivity, despite failure of commensuration and co-amenability
+at the original endpoints.
+\end{remark}
+
+
+\appendix
+\section{Exact finite checks}\label{sec:checks}
+
+The accompanying \texttt{verify.py} uses integer elimination and
+rational arithmetic. We describe three comparisons that distinguish
+closely related formulas. The checks have finite scope. The proofs
+above are independent of the computations.
+
+\subsection*{Section factors}
+Example~\ref{ex:klein} gives two ordinary ranks which can be checked
+directly on the two-element kernel. To test the order convention as
+well, replace \(F\) there by \(F'=Fx^{100}\) and use \([1\ \ t]\).
+The right translate leaves \(F'(F')^{-1}=FF^{-1}\). The boundary
+has size \(17\), so \(2\cdot17<136\). On a set \(A\) the rank is
+\(|A\cup tA|\). The past of \(F'(F')^{-1}\) gives marginal one,
+while using \((F')^{-1}F'\) gives two.
+
+For a different test use \(C_2\times A\) with \(A\) the integral
+Heisenberg group of Section~\ref{sec:loops}, and projection to
+\(\Z^2\). With \(e=e_{C_2}\) consider
+\[
+              D=e\begin{pmatrix}1&Y\\ X&YX\end{pmatrix}.
+\]
+On the \(e\)-summand the Schur entry is
+\(YX-XY=(1-x)YX\), of full rank there because \(x\) has infinite
+order. Thus the rank is one, falling to \(1/2\) if the central factor
+is erased. The square \(\{0,\ldots,8\}^2\) satisfies
+\(4(100-81)<81\). On the trivial character the script specializes
+the central Laurent variable to \(2\), clearing powers of two.
+Full column rank after specialization exhibits a nonzero Laurent
+minor. Such a minor gives full rank over the central infinite cyclic
+group by Fourier transformation, since a nonzero Laurent polynomial
+vanishes on a null set. In the erased case direct counting of
+translated levels gives the reduced rank.
+
+\subsection*{One loop with transport}
+Let \(H=C_2^2\) and let \(t\) act by cycling its three nonidentity
+elements. Write \(\sigma\) for the induced permutation of characters
+and \(P_S\) for the sum of their projections over a set \(S\).
+For \([P_S+P_Tt\ \ P_U]\), the value of \eqref{eq:cut} multiplied
+by four is
+\[
+ \max_{L,B}\bigl\{|L|+|B|-
+       |(S\cap L)\cup(T\cap\sigma L)\cup(U\cap B)|\bigr\}.
+\]
+Indeed the invariant subspaces of one copy of the finite abelian
+regular representation correspond to subsets of its character set.
+The script compares all \(16^2\) choices of \(S,T\) and two choices
+of \(U\) with \eqref{eq:interval} at \(J=4\). All 512 agree.
+Suppressing the transport changes 76 answers.
+
+\subsection*{Four traversals of one edge}
+On the line for \(C_2\times\langle t\rangle\), linearize \(t\) times
+the two-by-two all-ones matrix by variables \(y_{ij}=x_j\),
+\(z_{ij}=t y_{ij}\) and output rows \(z_{i1}+z_{i2}\).
+The eight auxiliary coordinates give rank nine by \eqref{eq:linear}.
+On either character, fix the joint space \(Y_0\leq\C^4\) for the
+four \(y_{ij}\). Taking the whole dangling input is optimal, since
+its enlargement increases the cost by at most the dimension added.
+Its injective image is given by
+\[
+           B(x,z)=\bigl((-x_j)_{ij},z,(z_{i1}+z_{i2})_i\bigr).
+\]
+The two incidences add \(Y_0\oplus Y_0\oplus0\) to this image, so
+the objective is
+\[
+       \dim\bigl(\im B\cap(Y_0\oplus Y_0\oplus0)\bigr)-\dim Y_0 .
+\]
+For a coordinate subset, the intersection dimension counts complete
+columns plus complete rows, at most the number of selected coordinates.
+The maximum over the 16 coordinate choices is zero. The line spanned
+by \((1,-1,1,-1)\) has intersection dimension two and gives one.
+Both characters yield the same normalized nullity.
+
+\subsection*{An independent check of the cyclic bound}
+For the 36 sampled matrices over \(C_n\rtimes\langle t\rangle\), let
+\(m\) be the order of the automorphism induced by \(t\) on \(C_n\).
+Restriction to the central subgroup \(\langle t^m\rangle\) multiplies
+rank by \(nm\). It gives a matrix over the Laurent polynomials in
+\(t^m\), whose generic rank equals its von Neumann rank by Fourier
+transformation. Multiply by a single monomial to obtain polynomial
+entries of degree at most \(h\). For a matrix with smaller size \(r\)
+every minor has degree at most \(rh\). A nonzero maximal minor is
+detected at some point among \(1,\ldots,rh+1\), and specialization
+cannot increase generic rank. The largest ordinary rank found, divided
+by \(nm\), therefore checks \eqref{eq:interval} independently of
+the observed increments.
+
+\subsection*{Other tests}
+The script also checks skew cyclic intervals, affine windows, the
+free forest of Example~\ref{ex:free}, the subspace lattice of
+\(\mathbb F_2^3\) on four fibres, double cosets in \(S_3\), and
+schedules on finite rooted trees. Permutation tests through degree
+six check the order obstruction in Proposition~\ref{prop:finite}
+for \((p,b)=(2,3),(3,2)\). A separate digit calculation checks an
+equal-step conjugacy and does not impose the unequal-power relation.
+The release notes give the command and the counts.
+
+\pdfbookmark[1]{AI Disclosure}{disclosure}
+\section*{AI Disclosure}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\pdfbookmark[1]{References}{bibliography}
+\begin{thebibliography}{9}
+\small
+\bibitem{Atiyah}
+M.~F. Atiyah,
+\href{https://www.numdam.org/item/AST_1976__32-33__43_0/}{Elliptic operators,
+discrete groups and von Neumann algebras},
+\emph{Ast\'erisque} \textbf{32--33} (1976), 43--72.
+
+\bibitem{Hall}
+M.~Hall, Jr.,
+\href{https://doi.org/10.1090/S0002-9947-1949-0032642-4}{Coset representations
+in free groups}, \emph{Trans. Amer. Math. Soc.} \textbf{67} (1949), 421--432.
+
+\bibitem{Linnell}
+P.~A. Linnell, Division rings and group von Neumann algebras,
+\emph{Forum Math.} \textbf{5} (1993), 561--576.
+
+\bibitem{Luck}
+W.~L\"uck,
+\href{https://doi.org/10.1007/978-3-662-04687-6}{\emph{\(L^2\)-Invariants:
+Theory and Applications to Geometry and \(K\)-Theory}},
+Ergebnisse der Mathematik und ihrer Grenzgebiete, 3.~Folge,
+vol.~44, Springer, Berlin, 2002.
+
+\bibitem{Sanchez}
+P.~S\'anchez-Peralta,
+\href{https://doi.org/10.1007/s00039-025-00710-4}{Universal localizations,
+Atiyah conjectures and graphs of groups},
+\emph{Geom. Funct. Anal.} \textbf{35} (2025), 842--876.
+
+\bibitem{Serre}
+J.-P. Serre, \emph{Trees}, translated by J.~Stillwell,
+Springer, Berlin, 1980.
+\end{thebibliography}
+\end{document}
