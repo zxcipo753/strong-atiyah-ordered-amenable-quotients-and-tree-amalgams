@@ -1,9 +1,13 @@
 cff-version: 1.2.0
-type: dataset
+type: software
 title: "The strong Atiyah conjecture for ordered amenable quotients and tree amalgams"
-version: "v1.0.0"
+version: "1.0.1"
 date-released: "2026-12-28"
-message: "Please cite this version when using the manuscript or its verification examples."
+message: "Please cite the paper and this release when using the accompanying software."
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25714339"
+    description: "Concept DOI for all releases of the paper and its companion files."
 authors:
   - given-names: Peiwei
     family-names: Wu
@@ -25,7 +29,9 @@ abstract: >-
   extensions. For a tree incidence operator we compute the kernel dimension
   by optimizing one joint input space per geometric edge orbit. The resulting
   permanence criteria apply to unequal power loops with infinite nonamenable
-  vertex kernels. The release includes the paper and exact finite computations.
+  vertex kernels. The companion
+  software includes exact finite checks and Lean 4 proofs of the numbered
+  theorems, lemmas, propositions and corollaries.
 keywords:
   - strong Atiyah conjecture
   - von Neumann dimension

@@ -1,6 +1,8 @@
 # The strong Atiyah conjecture for ordered amenable quotients and tree amalgams
 
-**Peiwei Wu and Qian Peng** · v1.0.0 · December 28, 2026
+**Peiwei Wu and Qian Peng** · v1.0.1 · December 28, 2026
+
+[Zenodo concept DOI 10.5281/zenodo.25714339](https://doi.org/10.5281/zenodo.25714339) covers all releases. Select the record marked **1.0.1** for the matching manuscript and Lean archive.
 
 Qian Peng is the sole corresponding author. Contact [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
 
@@ -20,6 +22,21 @@ The paper uses the unnormalized matrix trace for group von Neumann ranks. For a 
 
 Subgroups of additive rational vector spaces are examples of right-orderable amenable quotients. The affine example in Section 8 is nonabelian. The abstract marginal argument requires a translation-invariant dimension. The two-matrix reduction still requires ranks over the kernel group. The paper makes no general claim for arbitrary infinite edges or finite extensions.
 
+## Lean 4 proofs
+
+The archive `OrderedAtiyah-lean4-e2e-v101.tar.gz` contains the `Atiyah` development for all 22 numbered theorems, lemmas, propositions and corollaries. It uses complex Hilbert spaces and universal properties for graph products and path groupoids. Corollary 2.4 now states explicitly that the kernel satisfies the rank bound for the same $d$ as in Theorem 2.2. Examples, remarks and unnumbered claims are outside this inventory.
+
+Download the archive from the matching Zenodo record into the directory containing `main.tex`. With Python 3 and XZ Utils available, run
+
+```sh
+tar -xzf OrderedAtiyah-lean4-e2e-v101.tar.gz
+cd OrderedAtiyah-lean4-e2e-v101
+python3 -I -B -W error check_bundle.py ../main.tex
+cd ..
+```
+
+This checks the archive contents, compressed export, both sets of verification records and the statement concordance. The archive README gives separate instructions for replaying the proofs. See `SCOPE.md` for the mathematical conventions and `CONCORDANCE.md` for the Lean statements. The original verification metadata identifies the first release. The concordance accepts the exact sources of both releases and records the clarification in Corollary 2.4.
+
 ## Run the finite checks
 
 Run the commands below from the directory containing this README. The verifier needs only Python 3.9 or later and its standard library. It uses exact arithmetic, deterministic enumeration and fixed random seeds. It reads no data files and needs no network connection.
@@ -28,7 +45,7 @@ Run the commands below from the directory containing this README. The verifier n
 python3 -I -B verify.py
 ```
 
-Success ends with `PASS` and exit status 0. Keep assertions enabled. The release was checked on Python 3.9.6 and 3.12.16, including with `-W error`.
+Success ends with `PASS` and exit status 0. Keep assertions enabled. The script rejects optimized Python runs because they disable its checks. These computations are independent of the Lean proofs.
 
 | Check | Result for this release |
 | --- | --- |
@@ -45,7 +62,7 @@ Appendix A explains the arithmetic and normalizations. The script tests finite e
 
 ## Check the release and rebuild the paper
 
-[SHA256SUMS.txt](SHA256SUMS.txt) covers the six other files, including the hidden archive metadata. Check the distributed files before rebuilding.
+[SHA256SUMS.txt](SHA256SUMS.txt) covers `main.tex`, `main.pdf`, `verify.py`, `README.md` and `CITATION.cff`. It excludes `.zenodo.json`. The separate Lean archive has its own internal manifest. Check the distributed files before rebuilding.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
@@ -62,6 +79,6 @@ Tectonic can fetch missing TeX resources on first use. A populated cache permits
 
 ## Citation
 
-Use [CITATION.cff](CITATION.cff) for the versioned dataset citation. The [Zenodo metadata](.zenodo.json) records the same title, authors, version and repository.
+Use [CITATION.cff](CITATION.cff) for the companion software. The [Zenodo metadata](.zenodo.json) describes the preprint and links to the software repository.
 
-Peiwei Wu and Qian Peng (2026). *The strong Atiyah conjecture for ordered amenable quotients and tree amalgams*. Version v1.0.0. [Manuscript and verification dataset](https://github.com/zxcipo753/strong-atiyah-ordered-amenable-quotients-and-tree-amalgams).
+Peiwei Wu and Qian Peng (2026). *The strong Atiyah conjecture for ordered amenable quotients and tree amalgams*. Release v1.0.1. [Paper and companion software](https://github.com/zxcipo753/strong-atiyah-ordered-amenable-quotients-and-tree-amalgams).

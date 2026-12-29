@@ -55,7 +55,7 @@
 \raggedbottom
 \title{\vspace{-2.2em}\LARGE The strong Atiyah conjecture for\\[2pt]
   ordered amenable quotients and tree amalgams}
-\author{Peiwei Wu \and Qian Peng\thanks{Qian Peng is the corresponding author (\href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}).}}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}}
 \date{December 28, 2026}
 
 \begin{document}
@@ -139,18 +139,18 @@ Section~\ref{sec:loops} applies this to loops identifying \(x^2\) with
 visible in the first abelian quotient.
 
 \subsection*{Background and scope}
-For Atiyah's question on the possible values of \(L^2\)-Betti numbers
-and its group-ring formulation, see \cite{Atiyah,Luck}.
-Linnell's work \cite{Linnell} relates the conjecture to division rings
-and closure results for classes of groups. For graphs of groups with
-finite edge groups, S\'anchez-Peralta \cite{Sanchez} proves permanence
-over subfields of \(\C\) closed under conjugation. We recover the complex
-case by an argument which also treats certain infinite edge groups.
-Our proof of the edge test uses complex coefficients, even for finite
-groups. The sharp conclusions for rational matrices follow separately
-from the complex upper bound and rational averaging projections.
-We leave open the inclusion test for arbitrary infinite edge groups
-and make no general assertion about sharpness under finite extensions.
+For Atiyah's question about \(L^2\)-Betti numbers and its group-ring formulation,
+see \cite{Atiyah,Luck}. Linnell \cite{Linnell} relates rank bounds to division rings.
+For finite edge groups, S\'anchez-Peralta \cite[Theorem~1.1]{Sanchez} proves
+permanence over conjugation-closed subfields of \(\C\) when \(d_G\) is finite.
+For edge images of finite index, Mghirbi and Douglas \cite[Sections~4--5]{MD}
+use a greatest maximizing module and a common parameter at all vertices.
+Our companion paper \cite{WP} treats rational ranks for commensurated,
+co-amenable edge images and allows unbounded vertex denominators.
+Here we use closed projections of complex systems to test induction, even for
+finite subgroups. This lets us test smaller stabilizers when the original edge
+images fail both conditions. Rational sharpness follows from the complex bound
+and averaging. Arbitrary infinite edges and general finite extensions remain outside our criteria.
 
 \section{Full columns in an ordered quotient}\label{sec:ordered}
 
@@ -338,7 +338,7 @@ where boxes suffice.
 \end{proof}
 
 \begin{corollary}[Cyclic quotient]\label{cor:cyclic}
-Suppose \(Q=\Z\) and \(D\ne0\). Translate its support on the left
+Suppose \(\A_d(N)\) holds, \(Q=\Z\) and \(D\ne0\). Translate its support on the left
 to make the least height zero and let \(w\) be the greatest height
 after this translation. Put \(r_j=r(\{0,\ldots,j-1\})\), \(r_0=0\)
 and \(R=\rk_G D\). Then \(\Delta_j=r_j-r_{j-1}\) decreases weakly to
@@ -1670,10 +1670,22 @@ for \((p,b)=(2,3),(3,2)\). A separate digit calculation checks an
 equal-step conjugacy and does not impose the unequal-power relation.
 The release notes give the command and the counts.
 
+\pdfbookmark[1]{Formalization}{formalization}
+\section*{Formalization}
+The Lean 4 development \texttt{Atiyah} proves all 22 numbered theorems,
+lemmas, propositions and corollaries. It defines rank by orthogonal
+projection in complex \(\ell^2\), presents graph products and the path
+groupoids of graphs of groups by their universal properties, and uses
+the given generators and relations for the loop groups.
+In Corollary~\ref{cor:cyclic}, \(d\) is the kernel denominator from
+Theorem~\ref{thm:window}, so \(\A_d(N)\) is a hypothesis.
+The finite checks in \texttt{verify.py} are separate from the Lean proofs.
+
 \pdfbookmark[1]{AI Disclosure}{disclosure}
 \section*{AI Disclosure}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
+\clearpage
 \pdfbookmark[1]{References}{bibliography}
 \begin{thebibliography}{9}
 \small
@@ -1689,7 +1701,7 @@ M.~Hall, Jr.,
 in free groups}, \emph{Trans. Amer. Math. Soc.} \textbf{67} (1949), 421--432.
 
 \bibitem{Linnell}
-P.~A. Linnell, Division rings and group von Neumann algebras,
+P.~A. Linnell, \href{https://doi.org/10.1515/form.1993.5.561}{Division rings and group von Neumann algebras},
 \emph{Forum Math.} \textbf{5} (1993), 561--576.
 
 \bibitem{Luck}
@@ -1699,6 +1711,12 @@ Theory and Applications to Geometry and \(K\)-Theory}},
 Ergebnisse der Mathematik und ihrer Grenzgebiete, 3.~Folge,
 vol.~44, Springer, Berlin, 2002.
 
+\bibitem{MD}
+N.~Mghirbi and S.~Douglas,
+\href{https://doi.org/10.5281/zenodo.24381994}{The strong Atiyah conjecture
+and von Neumann ranks for graphs of groups with finite-index edge inclusions},
+preprint, 2026.
+
 \bibitem{Sanchez}
 P.~S\'anchez-Peralta,
 \href{https://doi.org/10.1007/s00039-025-00710-4}{Universal localizations,
@@ -1706,7 +1724,13 @@ Atiyah conjectures and graphs of groups},
 \emph{Geom. Funct. Anal.} \textbf{35} (2025), 842--876.
 
 \bibitem{Serre}
-J.-P. Serre, \emph{Trees}, translated by J.~Stillwell,
+J.-P. Serre, \href{https://doi.org/10.1007/978-3-642-61856-7}{\emph{Trees}}, translated by J.~Stillwell,
 Springer, Berlin, 1980.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng,
+\href{https://github.com/zxcipo753/strong-atiyah-commensurable-coamenable-graph-groups}{Strong
+Atiyah permanence for graphs of groups with commensurated co-amenable
+edge images}, preprint, 2026.
 \end{thebibliography}
 \end{document}

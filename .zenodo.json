@@ -1,8 +1,10 @@
 {
   "title": "The strong Atiyah conjecture for ordered amenable quotients and tree amalgams",
-  "version": "v1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.1",
   "publication_date": "2026-12-28",
-  "upload_type": "dataset",
+  "license": "cc-by-4.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -20,8 +22,7 @@
       "type": "ContactPerson"
     }
   ],
-  "notes": "Qian Peng is the corresponding author (qianpeng@student.unimelb.edu.au).",
-  "description": "For an extension with right-orderable amenable quotient, a discrete rank bound on the kernel group reduces each von Neumann rank to a difference of two finite matrix ranks over that group. The formula includes nonsplit extensions. For a tree incidence operator we compute the kernel dimension by optimizing one joint input space per geometric edge orbit. The resulting permanence criteria apply to unequal power loops with infinite nonamenable vertex kernels. The release includes the paper and exact finite computations.",
+  "description": "For an extension with a right-orderable amenable quotient, a discrete rank bound on the kernel expresses each complex von Neumann rank as a difference of two finite matrix ranks over the kernel. The formula retains the section factors of nonsplit extensions. On a tree, the kernel dimension of an incidence operator is an attained maximum over one joint input space per geometric edge orbit. Rounding these spaces at a common parameter gives permanence criteria for tree actions and local filtrations. Applications include unequal power loops with nonamenable vertex kernels and nontrivial torsion killed by every finite quotient. OrderedAtiyah-lean4-e2e-v101.tar.gz contains Lean 4 proofs of all 22 numbered theorems, lemmas, propositions and corollaries.",
   "keywords": [
     "strong Atiyah conjecture",
     "von Neumann dimension",
@@ -34,8 +35,9 @@
   "related_identifiers": [
     {
       "identifier": "https://github.com/zxcipo753/strong-atiyah-ordered-amenable-quotients-and-tree-amalgams",
-      "relation": "isSupplementTo",
-      "scheme": "url"
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
     }
   ]
 }
